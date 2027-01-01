@@ -68,10 +68,10 @@ const[mmr,mx]=tier.map(F),H=F('100'),fee=x=>add(F('0.02'),div(mul(F('0.05'),x),e
 const raw=div(F('1'),add(loss,mmr));let liq=raw[0]/raw[1];const M=mx[0]/mx[1];if(liq>M)liq=M;
 const L=+v.lev>0&&num.test(v.lev)?F(v.lev):null,list=a=>a.map((x,i)=>(i+1)+') '+x).join('\n')||'-';
 let lc='Spot: '+tr(mul(loss,H))+'%';
-if(L){lc+='\n'+v.lev+'x: '+tr(mul(add(mul(loss,H),fee(s)),L))+'%';const q=sub(sub(div(F('1'),L),mmr),loss);if(q[0]<0n)lc+='\nلیکوئید قبل از حد ضرر'}
+if(L){lc+='\n'+v.lev+'x: '+tr(mul(add(mul(loss,H),fee(s)),L))+'%';const q=sub(sub(div(F('1'),L),mmr),loss);if(q[0]<0n)lc+='\n«لیکوئید قبل از حد ضرر»'}
 const r=[['ارز/USDT',v.coin],['سود اسپات',list(tps.map(x=>tr(mul(mv(x),H))+'%'))],['ضرر',lc]];
 if(L)r.push(['سود (اهرم '+v.lev+'x)',list(tps.map(x=>tr(mul(sub(mul(mv(x),H),fee(x)),L))+'%'))]);
-r.push(['R/R',list(tps.map(x=>tr(div(mv(x),loss))))],['لیکوئید ('+liq+'x)',liq+'x'],['اسپات لیکوئید',liq>0n?tr(mul(sub([1n,liq],mmr),H))+'%':'-']);
+r.push(['R/R',list(tps.map(x=>tr(div(mv(x),loss))))],['اهرم لیکوئید ('+liq+'x)',liq+'x'],['اسپات لیکوئید',liq>0n?tr(mul(sub([1n,liq],mmr),H))+'%':'-']);
 return{rows:r,note}}
 /*end*/
 const $=id=>document.getElementById(id);
